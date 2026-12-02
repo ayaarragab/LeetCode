@@ -11,21 +11,16 @@
  */
 class Solution {
 public:
-    bool is_leaf(TreeNode* root) {
-        return (!root->left && !root->right);
-    }
     TreeNode* searchBST(TreeNode* root, int val) {
-        if(!root)
-            return nullptr;
-        if(root->val == val)
-            return root;
-        TreeNode* result;
-        
-        if(root->val > val)
-            result = searchBST(root->left, val);
-        else
-            result = searchBST(root->right, val);
-        
-        return result;
+        TreeNode* curr = root;
+        while(curr) {
+            if(curr->val == val)
+                return curr;
+            else if(val < curr->val)
+                curr = curr->left;
+            else
+                curr = curr->right;
+        }
+        return nullptr;
     }
 };
