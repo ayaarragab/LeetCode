@@ -14,7 +14,7 @@ public:
     int findBottomLeftValue(TreeNode* root) {
         queue<TreeNode*> nodes_queue;
         nodes_queue.push(root);
-        stack<int> first_in_levels;
+        int last_first = -1;
         while(!nodes_queue.empty()) {
             int sz = nodes_queue.size();
             bool first_time = true;
@@ -22,7 +22,7 @@ public:
                 TreeNode* curr = nodes_queue.front();
                 nodes_queue.pop();
                 if(first_time)
-                    first_in_levels.push(curr->val);
+                    last_first = curr->val;
                 first_time = false;
                 if(curr->left)
                     nodes_queue.push(curr->left);
@@ -30,6 +30,6 @@ public:
                     nodes_queue.push(curr->right);
             }
         }
-        return first_in_levels.top();
+        return last_first;
     }
 };
