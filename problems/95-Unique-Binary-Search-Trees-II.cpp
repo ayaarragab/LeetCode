@@ -11,14 +11,6 @@
  */
 class Solution {
 public:
-    int factorial(int num) {
-        if(num == 1 || num == 0)
-            return 1;
-        return num * factorial(num - 1);
-    }
-    int catlan_number(int num) {
-        return (factorial(2 * num)/(factorial(num + 1)*factorial(num)));
-    }
     TreeNode* build_from_preorder(const vector<int>& preorder, int &preorder_index, vector<int>::iterator start, vector<int>::iterator end) {
         if(start == end || preorder_index >= preorder.size())
             return nullptr;
