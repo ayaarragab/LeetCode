@@ -11,33 +11,22 @@
  */
 class Solution {
 public:
-    int get_average(TreeNode* root, int &n, int &sum) {
+    pair<int,int> _averageOfSubtree(TreeNode* root, int &num_of_nodes) {
         if(!root)
-            return 0;
-        ++n;
-        sum += root->val;  
-        get_average(root->left, n, sum);
-        get_average(root->right, n, sum); 
-        return sum / n;
-    }
+            return { 0, 0 };
+        pair<int, int> l = _averageOfSubtree(root->left, num_of_nodes);
+        pair<int, int> r = _averageOfSubtree(root->right, num_of_nodes);
 
-    int _averageOfSubtree(TreeNode* root, int &num_of_nodes) {
-        if(!root)
-            return num_of_nodes;
-        int n = 0;
-        int sum = 0;
-        int avg = get_average(root, n, sum);
-        if(avg == root->val)
+        int sum = l.first + r.first + root->val;
+        int count = l.second + r.second + 1;
+        if(root->val == (sum / count))
             ++num_of_nodes;
-        _averageOfSubtree(root->left, num_of_nodes);
-        _averageOfSubtree(root->right, num_of_nodes);
-        return num_of_nodes;    
+        return { sum, count };
     }
 
     int averageOfSubtree(TreeNode* root) { 
-        if(!root)
-            return 0;
-        int num_nodes = 0;
-        return _averageOfSubtree(root, num_nodes);
+        int num_of_nodes = 0;
+        _averageOfSubtree(root, num_of_nodes);
+        return num_of_nodes;
     }
 };
