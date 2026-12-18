@@ -1,6 +1,6 @@
 class Solution {
 public:
-void push_or_increment(vector<int> &freq, bool negative)
+void push_or_increment(array<int, 2> &freq, bool negative)
 {
   if (negative)
     ++freq[1];
@@ -26,10 +26,8 @@ void fill_with_vector_zeros(vector<vector<int>> &freq) {
 vector<int> sortArray(vector<int> &nums)
 {
   int max_num = max_val(nums);
-  vector<vector<int>> freq(max_num + 1);
+  vector<array<int, 2>> freq(max_num + 1, {0, 0});
   
-  fill_with_vector_zeros(freq);
-
   for (int i = 0; i < (int)nums.size(); ++i)
     push_or_increment(freq[abs(nums[i])], nums[i] < 0);
   
