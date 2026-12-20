@@ -1,13 +1,13 @@
 class Solution {
 public:
     int missingNumber(vector<int>& nums) {
-        sort(nums.begin(), nums.end());
-        int k = 0;
+        int sum1 = 0, sum2 = 0;
         for(int i = 0; i < (int)nums.size(); ++i) {
-            if(nums[i] != k)
-                return k;
-            ++k;
+            sum1 += nums[i];
         }
-        return k;
+        for(int i = 0; i <= (int)nums.size(); ++i) {
+            sum2 += i;
+        }
+        return sum2 - sum1;
     }
 };
